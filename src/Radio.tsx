@@ -1,20 +1,36 @@
+import { useEffect, useRef } from "react";
 import type { Model } from "./catalog";
 export function Radio({
   model: m,
   values: v,
   labels,
   guides,
+  trails,
   onControl,
 }: {
   model: Model;
   values: Record<string, number | undefined>;
   labels: boolean;
   guides: boolean;
+  trails: boolean;
   onControl: (id: string) => void;
 }) {
   const pocket = m.id === "pocket",
     tx = m.id === "tx16s";
   const [lx, rx, gy] = m.gimbals;
+  const trailPoints = useRef<number[][][]>([[], []]);
+  useEffect(() => {
+    for (let i = 0; i < 2; i++) {
+      const x = v[i ? "rx" : "lx"],
+        y = v[i ? "ry" : "ly"];
+      if (!trails || x === undefined || y === undefined) {
+        trailPoints.current[i] = [];
+        continue;
+      }
+      trailPoints.current[i].push([x, y]);
+      if (trailPoints.current[i].length > 55) trailPoints.current[i].shift();
+    }
+  }, [v, trails]);
   const hit = (id: string) => ({
     role: "button",
     tabIndex: 0,
@@ -327,6 +343,19 @@ export function Radio({
             <circle cx="405" cy="335" r="16" fill="#272c30" stroke="#6b7378" />
           </>
         )}
+        {trails &&
+          [lx, rx].map((x, i) => (
+            <polyline
+              key={"trail" + i}
+              points={trailPoints.current[i]
+                .map((p) => `${x + p[0] * 34},${gy + p[1] * 34}`)
+                .join(" ")}
+              fill="none"
+              stroke="#ff824b"
+              opacity=".45"
+              strokeWidth="1.5"
+            />
+          ))}
         {m.controls.map((c) => (
           <g key={c.id} {...hit(c.id)}>
             <title>

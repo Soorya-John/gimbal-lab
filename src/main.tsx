@@ -40,6 +40,7 @@ function App() {
     [search, setSearch] = useState(""),
     [labels, setLabels] = useState(false),
     [guides, setGuides] = useState(true),
+    [trails, setTrails] = useState(false),
     [stickMode, setStickMode] = useState(2),
     [settings, setSettings] = useState(false),
     [profile, setProfile] = useState<Profile>(initial),
@@ -80,6 +81,17 @@ function App() {
       {
         ...binding(i < 4 ? i : 4 + ((i - 4) % 4)),
         positions: m.controls.find((c) => c.id === id)?.positions,
+        ...(m.controls.find((c) => c.id === id)?.type === "button"
+          ? {
+              source: "button" as const,
+              index: id.startsWith("six")
+                ? Number(id.slice(3))
+                : id === "sa"
+                  ? 8
+                  : 9,
+              positions: undefined,
+            }
+          : {}),
       },
     ]),
   );
@@ -350,6 +362,7 @@ function App() {
                   values={values}
                   labels={labels}
                   guides={guides}
+                  trails={trails}
                   onControl={openMap}
                 />
               )}
@@ -383,6 +396,14 @@ function App() {
                   onChange={(e) => setGuides(e.target.checked)}
                 />
                 Travel guides
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={trails}
+                  onChange={(e) => setTrails(e.target.checked)}
+                />
+                Stick trails
               </label>
               <select
                 aria-label="Stick channel labels"

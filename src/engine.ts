@@ -122,9 +122,11 @@ export function demo(t: number, gamepad = false): Frame {
       Math.round(Math.cos(t * 0.4)),
     ],
     buttons: Array.from({ length: 17 }, (_, i) =>
-      i === 6 || i === 7
-        ? (Math.sin(t + i) + 1) / 2
-        : Number(Math.sin(t * 0.8 + i) > 0.85),
+      !gamepad && i < 6
+        ? Number(Math.floor(t / 2) % 6 === i)
+        : i === 6 || i === 7
+          ? (Math.sin(t + i) + 1) / 2
+          : Number(Math.sin(t * 0.8 + i) > 0.85),
     ),
   };
 }
