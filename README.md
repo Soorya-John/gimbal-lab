@@ -1,0 +1,55 @@
+# Gimbal Lab
+
+A graphite and warm-orange instrument workspace for FPV radios and browser-compatible gamepads. Static React, TypeScript, Vite and Tailwind; no backend, analytics, WebUSB or WebHID permissions.
+
+**[Open Gimbal Lab](https://soorya-john.github.io/gimbal-lab/)** · [Public source](https://github.com/Soorya-John/gimbal-lab)
+
+![Desktop workspace](docs/desktop.png)
+
+## Run locally
+
+Node 24 recommended. `npm ci`, then `npm run dev`. The local URL includes `/gimbal-lab/`.
+
+`npm run typecheck`, `npm run lint`, `npm test`, `npm run build`. Production output is `dist/`. For browser QA, start the server and run `node docs/verify.mjs` (Microsoft Edge installed locally), or set `TEST_URL` for the deployed site. In CI install Playwright Chromium first and set `CI=true`.
+
+## Illustrated variants
+
+| RadioMaster model | Front illustration target |
+| --- | --- |
+| Pocket | M2, Charcoal shell, standard X5 Hall gimbals |
+| Boxer | M2, black shell, standard V4 Hall gimbals |
+| TX16S | Mark II, black shell, V4 Hall gimbals |
+
+Original SVG artwork references official photographs and annotated diagrams. It is a stylized front view, not a mechanical drawing. RF module variants are not detected. AG01, MAX, Crush and other shell variants are not represented. Rear controls, navigation buttons and trims are static details, not all individually mappable. TX16S rear switches are projected at the shoulders. Pocket translucent shell is represented by an opaque material treatment. See [research and limitations](docs/REFERENCES.md).
+
+## Connect and map
+
+Connect with a data-capable USB cable; select **USB joystick** on the radio. Focus the page and press a controller button if discovery needs interaction. Select the discovered device and select the radio manually. Browser device IDs do not reliably identify exact radio models.
+
+Radio USB joystick mode can expose mixer output channels rather than physical controls. A trim, switch or knob may never be exposed. No verified radio USB mapping presets are bundled. Real radios start unmapped. Select a physical control or open Mapping & calibration, listen while moving only that control, select a candidate or choose an axis/button index manually, verify its preview and confirm. Detection filters changes below 0.22; all simultaneous candidates remain available. Mixed channels cannot recover separate physical controls. Shared sources are warned about.
+
+Set inversion, center, endpoints and deadzone in the mapping dialog. Minimum must be below center and maximum above it. Switch interpretation supports two or three positions; three-position thresholds are ±0.33 after calibration. This changes only this app’s interpretation, never firmware or OS settings. Mode 1–4 presets change logical labels only, preserving physical positions and raw axes. Raw readings remain in diagnostics. Label a control “not exposed” only after checking radio configuration (that label is session-only).
+
+Profiles persist per model and browser device ID. Export JSON for backup; import validates version, sources, indices and calibration before replacing a profile. Reset affects only the active profile. Storage failures produce a visible error. Device IDs are not guaranteed unique, so identical controllers can share a profile. Demo uses deterministic frame generation and the same processing/illustration pipeline; its bindings stay fixed for repeatability and are explicitly labeled simulated. Exit demo before testing hardware.
+
+Standard gamepads use browser standard-layout indices. Unknown layouts retain raw axis and button indices, with a generic two-stick view; positional face-button claims are omitted. Triggers retain analog browser values in button meters. Multiple devices can be selected. Disconnect clears readings; background tabs pause observations.
+
+## Architecture / new radios
+
+`src/input.ts` handles browser sampling and device selection; `engine.ts` handles processing, demo, detection and JSON validation; `catalog.ts` stores variants, physical anchors, source links and limitations; `Radio.tsx` draws independent animated SVG parts; `main.tsx` composes the workspace, meters, mapping, profiles and diagnostics. A subscription store samples through requestAnimationFrame at a capped observation frequency. The current workspace subscribes as a unit; further component-level subscriptions would improve very large catalogs.
+
+To add a model, verify official front and angled photographs plus an annotated control diagram. Add its typed catalog entry with a distinct outline, gimbals, screen and control anchors. Extend the SVG for its unique details, record unresolved details and sources, inspect desktop/mobile screenshots, and add processing tests when introducing a new control type. Do not add an assumed USB mapping. Mapping provenance is explicitly either user-created or deterministic demo; there are no verified hardware presets.
+
+## Static deployment
+
+GitHub Actions verifies type checking, lint, unit tests and build, uploads `dist/`, then deploys with official Pages actions. Pages source must be GitHub Actions. The `github-pages` environment and `pages: write` / `id-token: write` permissions are configured. Vite base is `/gimbal-lab/`; change it if renaming the repository. The app uses one page, so refresh works without route rewrites. All runtime assets are local, with system fonts and no hotlinked photos.
+
+## Verification and limitations
+
+Seven automated unit tests cover calibration/endpoints, inversion, deadzones, switch quantization, ambiguous detection, profile validation, disconnected data and deterministic demo. `docs/verify.mjs` exercises demo, all models, meters, mapping confirmation, settings, mocked unknown/standard device discovery, disconnect/reconnect, refresh, mobile overflow and browser page errors. Screenshots in `docs/` are generated from the actual app. Mocked devices do **not** verify real USB compatibility. **Physical hardware testing remains outstanding.**
+
+Diagnostics report observed raw minima/maxima, a recent sample span and an axis trace. Span is only a center-jitter estimate when held still. No hardware polling-rate, true latency or calibrated circularity accuracy is claimed. Optional per-stick persistent trails are not implemented in the main illustration; diagnostics provide the raw range trace. Some illustrated controls remain static as documented. Catalog expansion beyond the initial three is incomplete. No automatic model suggestion is provided for ambiguous IDs; manual selection is required.
+
+## Assets and licensing
+
+Original code, SVG artwork and screenshots: MIT, see LICENSE. React/React DOM, Vite, Tailwind, TypeScript and tooling retain their own licenses. Lucide icons use ISC. System fonts require no bundled font assets. Manufacturer photos were inspected as references only and are **not** redistributed or hotlinked. Manufacturer names are identification marks; this independent project has no endorsement or affiliation.
