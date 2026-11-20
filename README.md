@@ -34,6 +34,12 @@ Profiles persist per model and browser device ID. Export JSON for backup; import
 
 Standard gamepads use browser standard-layout indices. Unknown layouts retain raw axis and button indices, with a generic two-stick view; positional face-button claims are omitted. Triggers retain analog browser values in button meters. Multiple devices can be selected. Disconnect clears readings; background tabs pause observations.
 
+### Troubleshoot USB input
+
+1. If your radio is missing from the device picker, check that it is in **USB joystick** mode, then focus the page and press a radio button.
+2. Once the radio appears, open **Input diagnostics** and move one stick or switch at a time. Watch which raw axis or button changes. If the radio appears but a specific control produces no change, check whether the radio's mixer sends that control to a USB joystick channel.
+3. If a raw value changes but the illustration stays still, bind the physical control to that axis or button under **Mapping & calibration**. Check the preview before confirming.
+
 ## Architecture / new radios
 
 `src/input.ts` handles browser sampling and device selection; `engine.ts` handles processing, demo, detection and JSON validation; `catalog.ts` stores variants, physical anchors, source links and limitations; `Radio.tsx` draws independent animated SVG parts; `main.tsx` composes the workspace, meters, mapping, profiles and diagnostics. A subscription store samples through requestAnimationFrame at a capped observation frequency. The current workspace subscribes as a unit; further component-level subscriptions would improve very large catalogs.
