@@ -56,6 +56,10 @@ Open **Input diagnostics** to see the browser's raw axis and button indices. The
 
 To inspect center jitter, release the stick and let the recent sample window settle. Read the **span** for its raw axis. Recent stick movement also increases that span.
 
+### Fine-tune a mapping
+
+If automatic detection is ambiguous, open the control's mapping dialog and match **Source** and **Index** to the entry in **Input diagnostics**. For example, AX2 is **Axis** with index 2, and B4 is **Button** with index 4.
+
 ## Architecture / new radios
 
 `src/input.ts` handles browser sampling and device selection; `engine.ts` handles processing, demo, detection and JSON validation; `catalog.ts` stores variants, physical anchors, source links and limitations; `Radio.tsx` draws independent animated SVG parts; `main.tsx` composes the workspace, meters, mapping, profiles and diagnostics. A subscription store samples through requestAnimationFrame at a capped observation frequency. The current workspace subscribes as a unit; further component-level subscriptions would improve very large catalogs.
