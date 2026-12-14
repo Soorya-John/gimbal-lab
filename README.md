@@ -66,6 +66,8 @@ For a stick axis, read **Raw** at each end of travel and with the stick released
 
 If the illustrated control moves in the opposite direction, toggle **Invert** and check the preview again. If the preview moves slightly with the stick released, increase **deadzone** in small steps and check that intentional motion still registers.
 
+For a positional switch, set **Interpretation** to **2 positions** or **3 positions** to match the input. Move through each detent and verify that it produces a distinct preview value before confirming.
+
 ## Architecture / new radios
 
 `src/input.ts` handles browser sampling and device selection; `engine.ts` handles processing, demo, detection and JSON validation; `catalog.ts` stores variants, physical anchors, source links and limitations; `Radio.tsx` draws independent animated SVG parts; `main.tsx` composes the workspace, meters, mapping, profiles and diagnostics. A subscription store samples through requestAnimationFrame at a capped observation frequency. The current workspace subscribes as a unit; further component-level subscriptions would improve very large catalogs.
