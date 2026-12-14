@@ -70,6 +70,8 @@ GitHub Actions verifies type checking, lint, unit tests and build, uploads `dist
 
 Seven automated unit tests cover calibration/endpoints, inversion, deadzones, switch quantization, ambiguous detection, profile validation, disconnected data and deterministic demo. `docs/verify.mjs` exercises demo, all models, meters, mapping confirmation, settings, mocked unknown/standard device discovery, disconnect/reconnect, refresh, mobile overflow and browser page errors. Screenshots in `docs/` are generated from the actual app. Mocked devices do **not** verify real USB compatibility. **Physical hardware testing remains outstanding.**
 
+For a USB hardware check, exit demo, select the connected device and verify that moving a physical control changes an entry in **Input diagnostics**. Repeat for each control you want to map.
+
 Diagnostics report observed raw minima/maxima, a recent sample span and an axis trace. Span is only a center-jitter estimate when held still. No hardware polling-rate, true latency or calibrated circularity accuracy is claimed. Optional short stick trails are available in the main illustration; diagnostics provide a longer raw range trace. Some illustrated controls remain static as documented. Catalog expansion beyond the initial three is incomplete. No automatic model suggestion is provided for ambiguous IDs; manual selection is required.
 
 ## Assets and licensing
