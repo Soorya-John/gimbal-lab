@@ -36,6 +36,10 @@ To move a mapping to another browser, select the device and radio model, then ch
 
 Standard gamepads use browser standard-layout indices. Unknown layouts retain raw axis and button indices, with a generic two-stick view; positional face-button claims are omitted. Triggers retain analog browser values in button meters. Multiple devices can be selected. Disconnect clears readings; background tabs pause observations.
 
+### Read the raw input diagnostics
+
+Open **Input diagnostics** to see the browser's raw axis and button indices. The range trace plots axes 0 and 1. If your stick uses other axes, check their numbered readings below the trace.
+
 ### Troubleshoot USB input
 
 1. If your radio is missing from the device picker, check that it is in **USB joystick** mode, then focus the page and press a radio button.
