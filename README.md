@@ -60,6 +60,8 @@ To inspect center jitter, release the stick and let the recent sample window set
 
 If automatic detection is ambiguous, open the control's mapping dialog and match **Source** and **Index** to the entry in **Input diagnostics**. For example, AX2 is **Axis** with index 2, and B4 is **Button** with index 4.
 
+If the candidate list is noisy, return the control to its starting position and click **Listen for movement** again to take a fresh baseline. Move only the intended control while watching for candidates.
+
 ## Architecture / new radios
 
 `src/input.ts` handles browser sampling and device selection; `engine.ts` handles processing, demo, detection and JSON validation; `catalog.ts` stores variants, physical anchors, source links and limitations; `Radio.tsx` draws independent animated SVG parts; `main.tsx` composes the workspace, meters, mapping, profiles and diagnostics. A subscription store samples through requestAnimationFrame at a capped observation frequency. The current workspace subscribes as a unit; further component-level subscriptions would improve very large catalogs.
