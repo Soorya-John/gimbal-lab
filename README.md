@@ -36,6 +36,8 @@ To move a mapping to another browser, select the device and radio model, then ch
 
 Standard gamepads use browser standard-layout indices. Unknown layouts retain raw axis and button indices, with a generic two-stick view; positional face-button claims are omitted. Triggers retain analog browser values in button meters. Multiple devices can be selected. Disconnect clears readings; background tabs pause observations.
 
+Use the **Mode 1?4 labels** selector under the illustration to match your preferred stick labels. Existing bindings stay attached to the same physical controls.
+
 ### View stick movement
 
 Enable **Stick trails** under the radio illustration to see recent movement. Toggle **Travel guides** to show the center and travel overlays while checking your mapped sticks.
