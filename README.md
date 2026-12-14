@@ -46,6 +46,8 @@ Open **Input diagnostics** to see the browser's raw axis and button indices. The
 2. Once the radio appears, open **Input diagnostics** and move one stick or switch at a time. Watch which raw axis or button changes. If the radio appears but a specific control produces no change, check whether the radio's mixer sends that control to a USB joystick channel.
 3. If a raw value changes but the illustration stays still, bind the physical control to that axis or button under **Mapping & calibration**. Check the preview before confirming.
 
+To inspect center jitter, release the stick and let the recent sample window settle. Read the **span** for its raw axis. Recent stick movement also increases that span.
+
 ## Architecture / new radios
 
 `src/input.ts` handles browser sampling and device selection; `engine.ts` handles processing, demo, detection and JSON validation; `catalog.ts` stores variants, physical anchors, source links and limitations; `Radio.tsx` draws independent animated SVG parts; `main.tsx` composes the workspace, meters, mapping, profiles and diagnostics. A subscription store samples through requestAnimationFrame at a capped observation frequency. The current workspace subscribes as a unit; further component-level subscriptions would improve very large catalogs.
