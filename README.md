@@ -32,6 +32,8 @@ Set inversion, center, endpoints and deadzone in the mapping dialog. Minimum mus
 
 Profiles persist per model and browser device ID. Export JSON for backup; import validates version, sources, indices and calibration before replacing a profile. Reset affects only the active profile. Storage failures produce a visible error. Device IDs are not guaranteed unique, so identical controllers can share a profile. Demo uses deterministic frame generation and the same processing/illustration pipeline; its bindings stay fixed for repeatability and are explicitly labeled simulated. Exit demo before testing hardware.
 
+To move a mapping to another browser, select the device and radio model, then choose **Mapping & calibration** > **Export JSON**. In the destination browser, select the intended device and model before choosing **Import JSON**. Import replaces the active profile, so export any mapping you want to keep first.
+
 Standard gamepads use browser standard-layout indices. Unknown layouts retain raw axis and button indices, with a generic two-stick view; positional face-button claims are omitted. Triggers retain analog browser values in button meters. Multiple devices can be selected. Disconnect clears readings; background tabs pause observations.
 
 ### Troubleshoot USB input
