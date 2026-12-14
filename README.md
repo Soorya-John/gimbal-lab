@@ -64,6 +64,8 @@ If the candidate list is noisy, return the control to its starting position and 
 
 For a stick axis, read **Raw** at each end of travel and with the stick released. Use the lowest reading for **min**, the highest for **max**, and the released reading for **center**. Check that the preview is near zero at rest and reaches both ends of its range.
 
+If the illustrated control moves in the opposite direction, toggle **Invert** and check the preview again. If the preview moves slightly with the stick released, increase **deadzone** in small steps and check that intentional motion still registers.
+
 ## Architecture / new radios
 
 `src/input.ts` handles browser sampling and device selection; `engine.ts` handles processing, demo, detection and JSON validation; `catalog.ts` stores variants, physical anchors, source links and limitations; `Radio.tsx` draws independent animated SVG parts; `main.tsx` composes the workspace, meters, mapping, profiles and diagnostics. A subscription store samples through requestAnimationFrame at a capped observation frequency. The current workspace subscribes as a unit; further component-level subscriptions would improve very large catalogs.
