@@ -68,6 +68,8 @@ If the illustrated control moves in the opposite direction, toggle **Invert** an
 
 For a positional switch, set **Interpretation** to **2 positions** or **3 positions** to match the input. Move through each detent and verify that it produces a distinct preview value before confirming.
 
+Use **Confirm mapping** to save the draft once the preview matches the control. To discard draft calibration or source edits, use the close button in the mapping dialog.
+
 ## Architecture / new radios
 
 `src/input.ts` handles browser sampling and device selection; `engine.ts` handles processing, demo, detection and JSON validation; `catalog.ts` stores variants, physical anchors, source links and limitations; `Radio.tsx` draws independent animated SVG parts; `main.tsx` composes the workspace, meters, mapping, profiles and diagnostics. A subscription store samples through requestAnimationFrame at a capped observation frequency. The current workspace subscribes as a unit; further component-level subscriptions would improve very large catalogs.
