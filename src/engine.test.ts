@@ -18,6 +18,10 @@ describe("interpretation", () => {
   });
   it("inverts and applies rescaled deadzone", () => {
     expect(process(0.02, binding(0))).toBe(0);
+    const stick = { ...binding(0), deadzone: 0.2 };
+    expect(process(0.2, stick)).toBe(0);
+    expect(process(0.6, stick)).toBeCloseTo(0.5);
+    expect(process(-0.6, stick)).toBeCloseTo(-0.5);
     expect(process(1, { ...binding(0), invert: true })).toBe(-1);
   });
   it("quantizes switches", () => {
