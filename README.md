@@ -38,7 +38,16 @@ To start over, select the device and model, then choose **Reset this profile** u
 
 Standard gamepads use browser standard-layout indices. Unknown layouts retain raw axis and button indices, with a generic two-stick view; positional face-button claims are omitted. Triggers retain analog browser values in button meters. Multiple devices can be selected. Disconnect clears readings; background tabs pause observations.
 
-Use the **Mode 1?4 labels** selector under the illustration to match your preferred stick labels. Existing bindings stay attached to the same physical controls.
+### Choose stick labels
+
+Select **Mode 1 labels** through **Mode 4 labels** under the illustration to change the GIMBALS meter labels. Existing bindings stay attached to the same physical controls.
+
+| Mode | Left horizontal (LX) | Left vertical (LY) | Right horizontal (RX) | Right vertical (RY) |
+| --- | --- | --- | --- | --- |
+| 1 | Yaw | Pitch | Roll | Throttle |
+| 2 | Yaw | Throttle | Roll | Pitch |
+| 3 | Roll | Pitch | Yaw | Throttle |
+| 4 | Roll | Throttle | Yaw | Pitch |
 
 ### View stick movement
 
