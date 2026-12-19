@@ -24,6 +24,13 @@ describe("interpretation", () => {
     expect(process(-0.6, stick)).toBeCloseTo(-0.5);
     expect(process(1, { ...binding(0), invert: true })).toBe(-1);
   });
+  it("scales the deadzone to each side of an offset center", () => {
+    const stick = { ...binding(0), min: -0.75, center: 0.25, max: 0.75, deadzone: 0.25 };
+    expect(process(0, stick)).toBe(0);
+    expect(process(0.375, stick)).toBe(0);
+    expect(process(-0.375, stick)).toBeCloseTo(-0.5);
+    expect(process(0.5625, stick)).toBeCloseTo(0.5);
+  });
   it("quantizes switches", () => {
     expect(process(0.2, { ...binding(0), positions: 3 })).toBe(0);
     expect(process(-0.8, { ...binding(0), positions: 3 })).toBe(-1);
